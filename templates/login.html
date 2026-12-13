@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Emergency Locator{% endblock %}
+{% block main_class %}auth-shell{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <div class="brand-mark"><i class="fa-solid fa-truck-medical"></i></div>
+  <p class="eyebrow">EMERGENCY SERVICE LOCATOR 2.0</p>
+  <h1>Welcome back</h1>
+  <p class="muted">Sign in to find nearby services and manage your emergency contacts.</p>
+  <form method="post" class="form-stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="email">Email address</label>
+    <input class="form-control" id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+    <label for="password">Password</label>
+    <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+    <button class="btn btn-primary btn-lg w-100 mt-2" type="submit">Sign in</button>
+  </form>
+  <p class="auth-switch">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+  <p class="fine-print"><i class="fa-solid fa-shield-halved"></i> SOS is a local simulation; no emergency authority is contacted.</p>
+</section>
+{% endblock %}
