@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Profile · Emergency Locator{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">ACCOUNT SETTINGS</p><h1>Your profile</h1><p class="muted">Manage the personal details stored with your account.</p></div>
+<section class="panel-card profile-card">
+  <form method="post" class="form-stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="name">Name</label><input id="name" name="name" class="form-control" value="{{ user.name }}" maxlength="100" required>
+    <label for="email">Email address</label><input id="email" class="form-control" value="{{ user.email }}" disabled>
+    <label for="mobile">Mobile number</label><input id="mobile" name="mobile" class="form-control" type="tel" value="{{ user.mobile }}" maxlength="20" required>
+    <p class="small muted">Account created {{ user.created_at.strftime('%d %b %Y') }} · Role: {{ user.role }}</p>
+    <button class="btn btn-primary align-self-start" type="submit">Save changes</button>
+  </form>
+</section>
+{% endblock %}
